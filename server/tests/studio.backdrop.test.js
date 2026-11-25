@@ -43,7 +43,7 @@ test('studio-putih stays pure white for the marketplace main image', async () =>
 const bottle = await sharp({ create: { width: 10, height: 30, channels: 4, background: '#808080' } }).png().toBuffer();
 
 const renderBottle = async (name, options) => {
-  const targetPath = path.join(os.tmpdir(), `fotoin-studio-${process.pid}-${name}.jpg`);
+  const targetPath = path.join(os.tmpdir(), `fotoin-studio-${process.pid}-${name.replace(/[^\w-]/g, '_')}.jpg`);
   const style = getStyle('kuliner', 'studio-putih');
   await renderOutput({ input: bottle, style, width: 400, height: 400, targetPath, ...options });
   const { data } = await sharp(targetPath).greyscale().raw().toBuffer({ resolveWithObject: true });
