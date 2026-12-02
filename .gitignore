@@ -48,3 +48,7 @@ coverage/
 # Claude / local outputs
 Claude outputs/
 *.mp4
+
+# Claude / local outputs
+Claude outputs/
+*.mp4
