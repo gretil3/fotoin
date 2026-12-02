@@ -44,3 +44,7 @@ coverage/
 .cache/
 .vite/
 .eslintcache
+
+# Claude / local outputs
+Claude outputs/
+*.mp4
