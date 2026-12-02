@@ -8,7 +8,7 @@ const steps = [
   },
   {
     title: 'Kirim',
-    body: 'Upload lewat WhatsApp atau web FOTOIN, lalu pilih kategori produk kamu.',
+    body: 'Upload lewat WhatsApp atau web fotoin, lalu pilih kategori produk kamu.',
   },
   {
     title: 'AI Proses',
@@ -54,7 +54,7 @@ export default function CaraKerjaPage() {
   return (
     <div className="container">
       <div className="center" style={{ maxWidth: 640, margin: '0 auto 34px' }}>
-        <h1>Cara kerja FOTOIN</h1>
+        <h1>Cara kerja fotoin</h1>
         <p className="muted">Kamu cukup foto pakai HP. Sisanya kami yang kerjakan.</p>
       </div>
 
@@ -78,7 +78,7 @@ export default function CaraKerjaPage() {
 
       <section className="section">
         <div className="section-head">
-          <span className="eyebrow">Kenapa FOTOIN</span>
+          <span className="eyebrow">Kenapa fotoin</span>
           <h2>Bukan tools AI biasa</h2>
         </div>
         <div className="grid grid-2">

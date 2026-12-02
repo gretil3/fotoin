@@ -130,7 +130,7 @@ export default function OrderDetailPage() {
           {order.status === 'menunggu_review' && (
             <Alert tone="info">
               Foto sudah jadi dan sedang dicek reviewer kami sebelum dikirim. Ini bagian yang
-              membuat hasil FOTOIN aman dipakai jualan.
+              membuat hasil fotoin aman dipakai jualan.
             </Alert>
           )}
 

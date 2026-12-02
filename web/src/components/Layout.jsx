@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import Icon from './Icon.jsx';
+import Logo from './Logo.jsx';
 
 // The reviewer console is an internal tool, so it lives in the footer, not the seller nav.
 const links = [
@@ -22,9 +23,8 @@ export default function Layout({ children }) {
     <div className="shell">
       <header className="navbar">
         <div className="container navbar__inner">
-          <Link to="/" className="brand">
-            <img src="/logo.svg" alt="" />
-            <span>FOTOIN</span>
+          <Link to="/" className="brand" aria-label="fotoin, ke beranda">
+            <Logo animate />
           </Link>
 
           <nav id="main-nav" className={`navlinks${open ? ' is-open' : ''}`} aria-label="Menu utama">
@@ -66,14 +66,15 @@ export default function Layout({ children }) {
       <footer className="footer">
         <div className="container row row-between" style={{ alignItems: 'flex-start' }}>
           <div>
-            <strong>FOTOIN</strong> &middot; Foto produk siap jualan, dari HP kamu.
+            <Logo className="footer__logo" />
+            Foto produk siap jualan, dari HP kamu.
             <div className="small">Dibantu AI, dicek manusia. Untuk UMKM Indonesia.</div>
           </div>
           <div className="small">
             Shopee &middot; Tokopedia &middot; TikTok Shop &middot; Instagram
             <div>Rp15.000 &ndash; Rp25.000 per paket, tanpa langganan.</div>
             <div style={{ marginTop: 6 }}>
-              <Link to="/review">Panel Reviewer (tim FOTOIN)</Link>
+              <Link to="/review">Panel Reviewer (tim fotoin)</Link>
             </div>
           </div>
         </div>

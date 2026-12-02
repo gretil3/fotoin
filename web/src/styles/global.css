@@ -1,17 +1,23 @@
-/* FOTOIN design tokens + base layout.
+/* fotoin design tokens + base layout.
    One stylesheet on purpose: no build-time CSS framework, so a new contributor
    can read every rule that ships. */
 
 :root {
-  /* palette: #092328 ink, #12544F deep, #2A835F primary, #8BBB92 sage */
+  /* palette: #10302a ink (logo), #12544F deep, #2A835F primary, #8BBB92 sage,
+     #f7892f orange (lens + shutter in the logo, used sparingly as an accent) */
   --brand-500: #2a835f;
   --brand-600: #12544f;
   --brand-700: #0d3f3b;
   --brand-100: #dceadd;
   --brand-50: #eef5ef;
   --sage: #8bbb92;
+  --accent: #f7892f;
+  --accent-soft: #ffb347;
+  --accent-gradient: linear-gradient(135deg, #ffc061 0%, #f7892f 55%, #e2561f 100%);
+  /* same gradient as the dark logo tile and the app icon */
+  --deep-gradient: linear-gradient(135deg, #1d5040 0%, #10302a 55%, #0a201a 100%);
 
-  --ink-900: #092328;
+  --ink-900: #10302a;
   --ink-700: #2c4540;
   --ink-500: #4e6864;
   --ink-300: #93a6a1;
@@ -235,9 +241,76 @@ img {
   color: var(--ink-900);
   text-decoration: none;
 }
-.brand img {
-  width: 28px;
-  height: 28px;
+.brand .logo {
+  height: 34px;
+  width: auto;
+}
+
+/* ---------- logo (components/Logo.jsx) ---------- */
+
+.logo {
+  display: block;
+  overflow: visible;
+}
+.logo__l,
+.logo__press,
+.logo__rays {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.logo__flash {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.logo__flash,
+.logo__glow {
+  opacity: 0;
+}
+/* letters hop left to right, then the shutter (dot of the "i") presses and the
+   lens flashes; same timing as the brand animation file */
+.logo--animate .logo__l {
+  animation: logo-hop 4s ease-out both;
+}
+.logo--animate .logo__l:nth-child(2) { animation-delay: 0.12s; }
+.logo--animate .logo__l:nth-child(3) { animation-delay: 0.24s; }
+.logo--animate .logo__l:nth-child(4) { animation-delay: 0.36s; }
+.logo--animate .logo__l:nth-child(5) { animation-delay: 0.48s; }
+.logo--animate .logo__l:nth-child(6) { animation-delay: 0.6s; }
+.logo--animate .logo__press { animation: logo-press 4s ease-in-out both; }
+.logo--animate .logo__rays { animation: logo-rays 4s ease-out both; }
+.logo--animate .logo__flash { animation: logo-flash 4s ease-out both; }
+.logo--animate .logo__glow { animation: logo-glow 4s ease-out both; }
+@keyframes logo-hop {
+  0% { transform: translateY(0); }
+  4% { transform: translateY(-18px); }
+  8% { transform: translateY(0); }
+  10% { transform: translateY(-4px); }
+  12%, 100% { transform: translateY(0); }
+}
+@keyframes logo-press {
+  0%, 27% { transform: translateY(0) scaleY(1); }
+  29% { transform: translateY(7px) scaleY(0.6); }
+  33%, 100% { transform: translateY(0) scaleY(1); }
+}
+@keyframes logo-rays {
+  0%, 28% { opacity: 0; transform: scale(0.6); }
+  30% { opacity: 1; transform: scale(1.2); }
+  40%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes logo-flash {
+  0%, 29% { opacity: 0; transform: scale(0.4); }
+  31% { opacity: 0.5; transform: scale(1); }
+  42%, 100% { opacity: 0; transform: scale(1.6); }
+}
+@keyframes logo-glow {
+  0%, 29% { opacity: 0; }
+  31% { opacity: 0.25; }
+  50%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo--animate * {
+    animation: none !important;
+  }
 }
 
 .navlinks {
@@ -762,7 +835,7 @@ a.card:hover {
   background:
     radial-gradient(900px 480px at 88% 0%, rgba(139, 187, 146, 0.35), transparent 62%),
     radial-gradient(700px 420px at 0% 100%, rgba(42, 131, 95, 0.4), transparent 60%),
-    linear-gradient(160deg, var(--brand-700), var(--ink-900) 75%);
+    var(--deep-gradient);
   overflow: hidden;
 }
 .hero__grid {
@@ -791,7 +864,7 @@ a.card:hover {
 }
 .hero h1 em {
   font-style: normal;
-  color: #b8e6bf;
+  color: var(--accent-soft);
 }
 .hero__lead {
   font-size: 1.2rem;
@@ -910,9 +983,9 @@ a.card:hover {
   height: 52px;
   margin-left: -26px;
   border-radius: 50%;
-  background: #b8e6bf;
-  color: var(--ink-900);
-  box-shadow: 0 0 0 8px rgba(184, 230, 191, 0.25);
+  background: var(--accent-gradient);
+  color: #ffffff;
+  box-shadow: 0 0 0 8px rgba(247, 137, 47, 0.22);
 }
 
 @keyframes float {
@@ -948,39 +1021,6 @@ a.card:hover {
 }
 .shot-angle__tips li + li {
   margin-top: 2px;
-}
-
-/* Looped, muted demo video: a 16:9 frame so any landscape clip fits. */
-.demo__frame {
-  position: relative;
-  width: 100%;
-  max-width: 960px;
-  margin: 0 auto;
-  aspect-ratio: 16 / 9;
-  border-radius: 20px;
-  overflow: hidden;
-  background: var(--ink-900);
-  border: 1px solid var(--line-strong);
-  box-shadow: var(--shadow-lg);
-}
-.demo__placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  color: #c3d6cf;
-  font-weight: 600;
-  background: linear-gradient(160deg, var(--brand-700), var(--ink-900) 75%);
-}
-.demo__video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .home-steps h2 {
@@ -1078,7 +1118,7 @@ a.card:hover {
 }
 
 .cta-band {
-  background: var(--ink-900);
+  background: var(--deep-gradient);
   color: #fff;
   border-radius: var(--radius-lg);
   padding: 44px 32px;
@@ -1362,6 +1402,11 @@ button.result:hover {
   color: var(--ink-900);
   font-family: var(--font-display);
 }
+.footer__logo {
+  height: 24px;
+  width: auto;
+  margin-bottom: 8px;
+}
 .footer a {
   color: var(--ink-500);
   text-decoration: underline;
@@ -1385,12 +1430,6 @@ button.result:hover {
   }
   .steps3 {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 560px) {
-  .demo__frame {
-    border-radius: 14px;
   }
 }
 
